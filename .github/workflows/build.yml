@@ -18,6 +18,11 @@ jobs:
       - name: Extract port
         run: unzip -q port.zip
 
+      - name: Fetch freevgui
+        run: |
+          rm -rf port/freevgui
+          git clone --recursive --depth 1 https://github.com/FWGS/freevgui.git port/freevgui
+
       - name: Build APK
         working-directory: port/android
         run: bash gradlew assembleDebug --no-daemon --stacktrace
