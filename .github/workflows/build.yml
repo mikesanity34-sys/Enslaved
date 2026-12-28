@@ -21,7 +21,10 @@ jobs:
       - name: Fetch freevgui
         run: |
           rm -rf port/freevgui
-          git clone --recursive --depth 1 https://github.com/FWGS/freevgui.git port/freevgui
+          git clone https://github.com/FWGS/freevgui.git port/freevgui
+          cd port/freevgui
+          git checkout "$(git rev-list -n 1 --first-parent --before=2026-09-29 HEAD)"
+          git submodule update --init --recursive
 
       - name: Build APK
         working-directory: port/android
